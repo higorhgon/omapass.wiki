@@ -37,8 +37,9 @@ colchetes (`Email [1a2b3c4d]`) para se distinguirem.
 
 ## Editando e excluindo
 
-O formulário mexe em nome, pasta, usuário, senha, primeira URL e notas; TOTP, campos
-personalizados, as demais URLs, passkeys e anexos do item ficam como estavam. Trocar a senha
+O formulário mexe em nome, pasta, usuário, senha, OTP, primeira URL e notas; campos
+personalizados, as demais URLs, passkeys e anexos do item ficam como estavam. O OTP é o campo TOTP
+do login; veja [TOTP](TOTP). Trocar a senha
 guarda a anterior no histórico de senhas do item, como os clientes oficiais fazem.
 
 Excluir manda o item para a lixeira do Bitwarden (recuperável pelo cofre web por 30 dias).

@@ -45,8 +45,9 @@ porque o formulário do omapass (título, usuário, senha, URL e notas) não dar
 reescrevê-los. Itens com o mesmo título no mesmo grupo ganham o começo do id entre colchetes
 (`Netflix [1a2b3c4d]`).
 
-O formulário mexe em título, etiqueta, usuário, senha, primeira URL e notas; seções, campos
-personalizados, OTP e as demais URLs ficam como estavam. Entradas com passkey são somente-leitura
+O formulário mexe em título, etiqueta, usuário, senha, OTP, primeira URL e notas; seções, campos
+personalizados e as demais URLs ficam como estavam. O OTP é o primeiro campo do tipo OTP do item,
+que mantém id, seção e rótulo ao ser trocado; veja [TOTP](TOTP). Entradas com passkey são somente-leitura
 no omapass: o `op` não sabe reescrever uma passkey a partir de um template, e editar a destruiria.
 Use o aplicativo do 1Password para essas.
 

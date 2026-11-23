@@ -11,6 +11,7 @@ A lista completa também aparece dentro do omapass, a qualquer momento, com `Ctr
 | `Ctrl+B` | Copiar o login da entrada |
 | `Ctrl+L` | Copiar a URL da entrada |
 | `Ctrl+Shift+L` | Abrir a URL da entrada no navegador |
+| `Ctrl+T` | Copiar o código OTP da entrada (veja [TOTP](TOTP)) |
 | `Tab` | Ver detalhes da entrada (lá, `Enter` copia o campo selecionado) |
 | `Espaço` | Menu de ações |
 | `Ctrl+A` / `Ctrl+E` / `Ctrl+X` | Adicionar / editar / excluir (na tela de bancos, `Ctrl+X` sai de uma conta Bitwarden ou 1Password) |

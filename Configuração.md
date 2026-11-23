@@ -1,6 +1,6 @@
 `Ctrl+O` abre as configurações dentro do omapass, de qualquer tela. O modal edita o
-`config.toml` e aplica na hora o diretório de busca, a ordenação por uso, o auto-lock e a lista
-de palavras do gerador, que são as opções que valem sem reiniciar. Tema e idioma continuam só no
+`config.toml` e aplica na hora o diretório de busca, a ordenação por uso, o auto-lock, a lista
+de palavras do gerador e os ícones dos sites, que são as opções que valem sem reiniciar. Tema e idioma continuam só no
 arquivo, porque são lidos uma vez na abertura.
 
 Ao gravar, só os valores dessas chaves mudam; comentários, ordem das linhas e chaves que o
@@ -14,7 +14,7 @@ número de palavras na mensagem.
 
 Em `~/.config/omapass/`:
 
-- `config.toml`: caminho de busca, recency, tema ativo, idioma, tempo de auto-lock e lista de palavras do gerador
+- `config.toml`: caminho de busca, recency, tema ativo, idioma, tempo de auto-lock, lista de palavras do gerador e ícones dos sites
 - `themes/*.toml`: sobreposições de cores
 - `wordlists/*`: listas de palavras trazidas pelo modal de configurações
 
@@ -35,6 +35,10 @@ lock_minutes = 10
 
 [generator]
 wordlist = "auto"
+
+[icons]
+download = false
+duckduckgo = false
 ```
 
 `path` define onde o omapass procura tanto arquivos `.kdbx` quanto password-stores do pass
@@ -53,6 +57,9 @@ travado (a interface volta para a tela de bancos, pedindo a senha de novo). Sem 
 estiver aberto.
 
 `wordlist` escolhe a lista de palavras do gerador; veja [Gerador de senhas](Gerador-de-senhas#listas-de-palavras).
+
+`[icons]` liga os ícones dos sites na lista (`download`) e, como alternativa para sites sem ícone,
+o serviço do DuckDuckGo (`duckduckgo`). Os dois vêm desligados; veja [Ícones](Ícones).
 
 ## Cores
 

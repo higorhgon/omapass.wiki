@@ -13,6 +13,8 @@
 
 **Recursos**
 - [Desbloqueio por PIN](Desbloqueio-por-PIN)
+- [TOTP](TOTP)
+- [Ícones](Ícones)
 - [Gerador de senhas](Gerador-de-senhas)
 - [Segurança](Segurança)
 

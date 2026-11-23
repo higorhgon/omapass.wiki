@@ -49,9 +49,15 @@ gpg-connect-agent reloadagent /bye
 
 ## Entradas
 
-No pass, o formulário de adicionar/editar do omapass só tem Título e Senha, porque o formato do
-pass é bem menos estruturado que o do KeePassXC. Campos como usuário/URL/notas de uma entrada
+No pass, o formulário de adicionar/editar do omapass tem só Título, Senha e OTP, porque o formato
+do pass é bem menos estruturado que o do KeePassXC. Campos como usuário/URL/notas de uma entrada
 existente são preservados ao editá-la, mesmo sem aparecer no formulário.
+
+O OTP é a linha `otpauth://` do [pass-otp](https://github.com/tadfisher/pass-otp): o omapass lê a
+primeira que encontrar e grava depois da linha `url:`. Veja [TOTP](TOTP).
+
+Ícones escolhidos à mão ficam só neste computador, porque o pass não tem onde guardá-los; veja
+[Ícones](Ícones).
 
 Na lista, a busca olha só tipo, nome e grupo: login e URL exigiriam abrir cada entrada.
 
@@ -67,5 +73,5 @@ omapass --kdbx2pass banco.kdbx KEYID1 [KEYID2...]
 Roda no terminal, sem abrir janela. Inicializa (ou reaponta) o password-store
 padrão para os `KEYID`s informados e importa cada entrada do `.kdbx`, pedindo a
 senha mestra uma única vez. Username/URL/Notas viram metadados nas linhas
-seguintes à senha, no formato convencional do pass; nada é gravado em disco em
-texto puro durante o processo.
+seguintes à senha, no formato convencional do pass, e o OTP vira a linha
+`otpauth://` do pass-otp. Nada é gravado em disco em texto puro durante o processo.

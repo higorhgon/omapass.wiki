@@ -76,6 +76,21 @@ interface. O mime acompanha a senha tanto pelo clipboard do Qt quanto pelo `wl-c
 conforme o caminho usado. Gerenciadores que ignoram esse mime (não há garantia de que o
 `xfce4-clipman` o respeite, por exemplo) ainda podem guardar a senha no histórico até a limpeza.
 
+O código OTP copiado passa pelo mesmo caminho de uma senha: marcado como sensível e limpo depois de
+10 segundos. O segredo do OTP fica no controlador e não vai para a interface; os detalhes da
+entrada recebem só o código atual e o tempo restante.
+
+## Ícones dos sites
+
+Vêm desligados. Ligados, o omapass consulta cada site que tem uma entrada pelo ícone dele. Só a
+origem da URL sai do computador (esquema, host e porta), nunca o caminho, a query ou outro dado da
+entrada, e os pedidos não levam cookies. Com a opção do DuckDuckGo marcada, o serviço de ícones do
+DuckDuckGo fica sabendo dos sites que não têm ícone próprio.
+
+Os ícones baixados (`~/.cache/omapass/icons`) e os escolhidos à mão para entradas de pass,
+Bitwarden e 1Password (`~/.local/share/omapass/icons`) têm nomes em hash, para as pastas não
+listarem sites nem entradas. Veja [Ícones](Ícones).
+
 ## Histórico de uso
 
 `~/.config/omapass/history` guarda só HMACs (com chave aleatória local em `.history_key`, 0600) e
