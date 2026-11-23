@@ -4,9 +4,20 @@ o escolhido à mão vale.
 
 ## Ícones dos sites
 
-Vêm desligados, porque buscar os ícones significa consultar cada site que tem uma entrada. Para
-ligar, abra as configurações (`Ctrl+O`) e marque **Mostrar ícones dos sites**, ou use o
-`config.toml`:
+A escolha de buscar ou não os ícones nos sites é de cada banco. Com um banco aberto, abra as
+configurações (`Ctrl+O`) e marque **Baixar os ícones dos sites para** (o nome do banco). A mudança
+vale na hora.
+
+- **KeePass**: a escolha fica dentro do `.kdbx`, no custom data (`OMAPASS_SITE_ICONS`), e vai junto
+  com o arquivo para outro computador.
+- **pass, Bitwarden e 1Password**: fica neste computador, nas configurações do omapass.
+
+Um banco sem escolha própria segue duas regras:
+
+1. Um `.kdbx` que já tem ícones gravados (os favicons que o KeePassXC baixa ficam dentro do
+   arquivo) começa com a busca ligada, para as entradas sem ícone ficarem iguais às outras.
+2. Fora isso, vale o padrão do `config.toml`, que vem desligado, porque buscar os ícones significa
+   consultar cada site que tem uma entrada:
 
 ```toml
 [icons]
@@ -15,7 +26,10 @@ download = true
 duckduckgo = false
 ```
 
-Pelo modal, a mudança vale na hora.
+Com nenhum banco aberto, a mesma opção do modal edita esse padrão.
+
+Os ícones já gravados no banco aparecem sempre, com a busca ligada ou não: ela só decide se os que
+faltam são pedidos aos sites.
 
 Para cada site, o omapass tenta, nesta ordem:
 
