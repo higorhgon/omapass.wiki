@@ -25,7 +25,8 @@ marca quais podem ser entregues. `Espaço` marca e desmarca, `Tab` passa para a 
 libera as marcadas e `Esc` nega todas. Com **Lembrar para este site** marcado (o padrão), a
 resposta vale para as próximas vezes, tanto o sim quanto o não.
 
-Uma entrada serve para um site quando a URL dela tem o mesmo host ou um domínio pai dele:
+Uma entrada serve para um site quando a URL dela, ou uma das [URLs adicionais](URLs-adicionais),
+tem o mesmo host ou um domínio pai dele:
 `example.com` serve para `login.example.com`, mas não o contrário. Se a URL da entrada tem porta,
 a porta também precisa bater.
 

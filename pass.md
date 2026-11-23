@@ -53,6 +53,9 @@ No pass, o formulário de adicionar/editar do omapass tem só Título, Senha e O
 do pass é bem menos estruturado que o do KeePassXC. Campos como usuário/URL/notas de uma entrada
 existente são preservados ao editá-la, mesmo sem aparecer no formulário.
 
+Uma entrada pode ter mais de uma linha `url:`: a primeira é a URL dela e as outras são
+[URLs adicionais](URLs-adicionais), gravadas logo depois da primeira.
+
 O OTP é a linha `otpauth://` do [pass-otp](https://github.com/tadfisher/pass-otp): o omapass lê a
 primeira que encontrar e grava depois da linha `url:`. Veja [TOTP](TOTP).
 

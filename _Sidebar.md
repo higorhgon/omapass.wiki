@@ -16,6 +16,7 @@
 - [TOTP](TOTP)
 - [Ícones](Ícones)
 - [Navegador](Navegador)
+- [URLs adicionais](URLs-adicionais)
 - [Gerador de senhas](Gerador-de-senhas)
 - [Segurança](Segurança)
 

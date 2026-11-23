@@ -19,6 +19,11 @@ Cada alteração regrava o arquivo por inteiro, de forma atômica (arquivo tempo
 mesma versão do formato. Se outro programa (o próprio KeePassXC, um cliente de sincronização)
 trocar o arquivo, o omapass o lê de novo antes de mexer, em vez de sobrescrever a mudança dele.
 
+## URLs adicionais
+
+As URLs adicionais ficam nos atributos `KP2A_URL`, `KP2A_URL_1`…, os mesmos que o KeePassXC usa;
+veja [URLs adicionais](URLs-adicionais).
+
 ## OTP e ícones
 
 O OTP fica no atributo `otp`, como o KeePassXC grava. O par antigo do KeePass 2 (`TOTP Seed` e
