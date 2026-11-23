@@ -113,3 +113,30 @@ com ele, sem reiniciar.
 
 O tamanho do texto segue o do desktop, ao vivo: `omarchy display text size`
 ou o `text-scaling-factor` do GNOME.
+
+## Agente SSH no Omarchy
+
+Para o omapass e o comando `ssh` usarem o mesmo agente OpenSSH em todos os logins,
+configure o socket uma vez no ambiente da sessão. Estes passos se aplicam ao Omarchy
+com UWSM e à unidade de usuário `ssh-agent.socket` do OpenSSH.
+
+1. Habilite o socket para os próximos logins e ative-o na sessão atual:
+
+   ```bash
+   systemctl --user enable --now ssh-agent.socket
+   ```
+
+2. Crie o diretório com `mkdir -p ~/.config/uwsm/env.d`. No arquivo
+   `~/.config/uwsm/env.d/60-ssh-agent`, salve a linha abaixo:
+
+   ```sh
+   export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+   ```
+
+3. Saia da sessão gráfica e entre novamente. Em um terminal, execute `ssh-add -l`.
+   A mensagem `The agent has no identities.` indica que a conexão funcionou e o agente
+   ainda está vazio.
+
+4. No omapass, abra o menu de contexto da chave SSH e adicione-a ao agente.
+   Execute `ssh-add -l` novamente para conferir a impressão digital. Se a chave pública
+   correspondente estiver autorizada no servidor, conecte-se com `ssh usuario@servidor`.
