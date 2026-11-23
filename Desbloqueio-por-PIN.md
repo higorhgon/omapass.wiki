@@ -4,7 +4,8 @@ destravado (veja [Instalação](Instalação#requisitos)); sem eles, a opção n
 
 ## Ativando
 
-Com o banco aberto, `Ctrl+I` ativa o desbloqueio por PIN (e desativa, quando já está ativo). Ele
+Com o banco aberto, `Ctrl+I` ou o ícone de chave na barra do topo ativa o desbloqueio por PIN.
+Com ele já ativo, os dois pedem confirmação antes de desativar. Ao ativar, o omapass
 pede a senha do banco uma vez (a senha mestra, ou a passphrase GPG no caso do pass) e um PIN de
 pelo menos 4 caracteres. A partir daí, a tela de desbloqueio daquele banco pede o PIN; `Tab` volta
 para a senha a qualquer momento.
@@ -16,8 +17,9 @@ o PIN e pede a senha.
 
 ## Escolhendo o PIN
 
-Por padrão o PIN é só de dígitos, mas a opção **Permitir letras e símbolos** no mesmo modal
-libera o alfabeto. Isso muda muito o que ele protege, porque o PIN é a única coisa entre o
+Por padrão o PIN é só de dígitos: letras e símbolos nem entram no campo. A opção **Permitir
+letras e símbolos** no mesmo modal libera o alfabeto; desmarcada de novo, o que não for dígito sai
+do campo. Isso muda muito o que ele protege, porque o PIN é a única coisa entre o
 dado guardado e quem o ler. Com 6 caracteres:
 
 | alfabeto | combinações |

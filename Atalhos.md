@@ -1,4 +1,5 @@
-A lista completa também aparece dentro do omapass, a qualquer momento, com `Ctrl+?`.
+A lista completa também aparece dentro do omapass com `?` ou `Ctrl+?`. O campo no topo dela
+filtra: digite parte de uma tecla ou de uma ação.
 
 | Tecla | Ação |
 |-------|------|
@@ -16,11 +17,13 @@ A lista completa também aparece dentro do omapass, a qualquer momento, com `Ctr
 | `Espaço` | Menu de ações |
 | `Ctrl+A` / `Ctrl+E` / `Ctrl+X` | Adicionar / editar / excluir (na tela de bancos, `Ctrl+X` sai de uma conta Bitwarden ou 1Password) |
 | `Ctrl+G` | Gerar senha (na lista, ou sobre o campo Senha do formulário) |
-| `Ctrl+I` | Ativar/desativar o desbloqueio por PIN (do banco aberto) |
-| `Ctrl+O` | Abrir as configurações |
+| `Ctrl+I` | Ativar o desbloqueio por PIN do banco aberto; com ele ativo, pede confirmação para desativar |
+| `Ctrl+O` | Abrir as configurações (lá, `Ctrl+D` escolhe o diretório e `Ctrl+F` a lista de palavras) |
+| `?` | Lista de atalhos (fora da busca; na busca, use `Ctrl+?`) |
 | `ESC` / `q` | Cancelar; com um banco aberto, bloqueia e volta para a lista; na lista, sai do omapass |
 | `Ctrl+Q` | Sair do programa |
 | `Ctrl+C` | Sair do programa (fora de campos de texto, onde copia) |
 
 O mouse também funciona: clique, duplo-clique e botão direito na lista, e seleção de texto nos
-detalhes da entrada.
+detalhes da entrada. Os modais têm os botões Cancelar e o da ação, e a barra do topo tem ícones
+para adicionar, gerar senha, PIN, configurações e bloquear.

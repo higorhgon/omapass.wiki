@@ -4,8 +4,10 @@ de palavras do gerador e os ícones dos sites, que são as opções que valem se
 arquivo, porque são lidos uma vez na abertura.
 
 Ao gravar, só os valores dessas chaves mudam; comentários, ordem das linhas e chaves que o
-omapass não conhece ficam como estavam. `Ctrl+F` no modal abre o seletor de arquivos para uma
-lista de palavras sua. O arquivo escolhido é copiado para `~/.config/omapass/wordlists/` e o
+omapass não conhece ficam como estavam. O botão **Escolher…** ao lado do diretório (ou `Ctrl+D`)
+abre o seletor de pastas do sistema, pelo xdg-desktop-portal; o campo continua aceitando um
+caminho digitado. O botão ao lado da lista de palavras (ou `Ctrl+F`) escolhe um arquivo seu. O
+arquivo escolhido é copiado para `~/.config/omapass/wordlists/` e o
 caminho da cópia é gravado, assim a lista continua valendo se você mover ou apagar o original.
 Listas com menos de 1.296 palavras (o mínimo para a frase ter força) são recusadas na hora, com o
 número de palavras na mensagem.
@@ -92,12 +94,11 @@ e então `theme = "meu-tema"` no `config.toml`. Os papéis disponíveis são
 `Title`, `Base`, `Guidance`, `Annotation`, `Important`, `AlertInfo`,
 `AlertWarn` e `AlertError`.
 
-## Fonte e tamanho do texto
+## Fonte, cantos e tamanho do texto
 
-O omapass não embute nenhuma fonte: a interface inteira usa a família genérica
-`monospace`, que é o que o `omarchy font set` configura em
-`~/.config/fontconfig/fonts.conf`. Trocar a fonte do sistema troca a do
-omapass:
+A interface usa a fonte do sistema. Senhas, a senha gerada, os códigos TOTP e as teclas da lista
+de atalhos usam a família `monospace`, a que o `omarchy font set` grava em
+`~/.config/fontconfig/fonts.conf`, para que `l`, `1` e `I` não se confundam:
 
 ```bash
 omarchy font list
@@ -106,6 +107,9 @@ omarchy font set "CaskaydiaMono Nerd Font"
 
 Como o Qt resolve o fontconfig na inicialização, a mudança aparece ao reabrir o
 omapass, como o Omarchy já avisa que acontece com o Ghostty e o Foot.
+
+Os cantos seguem o arredondamento das janelas do Hyprland (`decoration:rounding`) e mudam junto
+com ele, sem reiniciar.
 
 O tamanho do texto segue o do desktop, ao vivo: `omarchy display text size`
 ou o `text-scaling-factor` do GNOME.

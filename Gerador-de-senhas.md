@@ -1,5 +1,5 @@
 Com um banco aberto, `Ctrl+G` (ou **Gerar senha** no menu de ações) abre o gerador. Ele tem
-dois modos:
+dois modos, em abas no topo do modal (`←` e `→` trocam de aba):
 
 - **Senha**: tamanho, maiúsculas, minúsculas, números, símbolos, evitar caracteres parecidos
   (`l/1/I`, `O/0`), excluir caracteres específicos e um conjunto personalizado, que substitui
