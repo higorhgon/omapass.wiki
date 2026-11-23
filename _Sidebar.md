@@ -15,6 +15,7 @@
 - [Desbloqueio por PIN](Desbloqueio-por-PIN)
 - [TOTP](TOTP)
 - [Ícones](Ícones)
+- [Navegador](Navegador)
 - [Gerador de senhas](Gerador-de-senhas)
 - [Segurança](Segurança)
 

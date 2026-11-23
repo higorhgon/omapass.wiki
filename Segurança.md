@@ -112,3 +112,21 @@ acesso ao arquivo quantas entradas existem e o padrão de uso.
   no Hyprland/Omarchy, que não passa pelo logind para travar a tela, consulta
   `omarchy-hyprland-session-locked` a cada 2s. Sem nenhum dos dois, esse fechamento não acontece
   (o auto-lock por inatividade continua funcionando).
+
+## Navegador
+
+A [integração com o navegador](Navegador) vem desligada. Ligada, a conversa com a extensão é
+cifrada com o `crypto_box` do NaCl (X25519 e XSalsa20-Poly1305), pelo módulo do Botan compatível
+com o libsodium, o mesmo que o KeePassXC usa. O socket fica no `$XDG_RUNTIME_DIR`, e só o seu
+usuário consegue abri-lo.
+
+Um navegador só recebe logins depois de conectado com um nome que você deu, e cada entrada só vai
+para um site depois que você libera. O código TOTP só sai para entradas que aquele navegador já
+recebeu.
+
+A chave que identifica um navegador conectado não é secreta: o protocolo da extensão só a
+apresenta, sem provar mais nada. Num KeePass ela fica dentro do banco cifrado, como no KeePassXC.
+Nos outros backends fica em `~/.local/share/omapass/browser/`, num arquivo legível só pelo seu
+usuário, mas sem cifra. Um programa rodando como você pode ler essa chave e, com o banco
+desbloqueado, pedir como se fosse o navegador os logins já liberados para um site. Os que ainda
+não foram liberados continuam pedindo confirmação.

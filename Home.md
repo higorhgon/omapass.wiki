@@ -18,6 +18,7 @@ O omapass é um gerenciador de senhas em C++ com interface Qt Quick, feito para 
 - [Desbloqueio por PIN](Desbloqueio-por-PIN)
 - [TOTP](TOTP): códigos de verificação em duas etapas
 - [Ícones](Ícones): ícones dos sites e escolhidos à mão
+- [Navegador](Navegador): preencher e salvar logins pela extensão KeePassXC-Browser
 - [Gerador de senhas](Gerador-de-senhas)
 - [Segurança](Segurança)
 
