@@ -1,0 +1,71 @@
+O omapass encontra qualquer diretório com `.gpg-id` dentro do diretório de busca (`path` no
+`config.toml`, veja [Configuração](Configuração)) e o mostra como `[pass]`. O `~/.password-store`
+convencional é sempre verificado, mesmo que `path` aponte para outro lugar. Dá para ter vários
+password-stores em locais diferentes.
+
+Ao abrir, o omapass pede a passphrase GPG, guarda só durante a sessão e decifra as entradas com
+ela. Os requisitos estão em [Instalação](Instalação#o-que-cada-backend-precisa).
+
+## Criando um password-store pela interface
+
+Na tela de bancos, `Ctrl+A` → **pass** pede o diretório de destino (com autocomplete dos nomes de
+pasta existentes) e uma chave GPG dentre as já presentes no seu chaveiro. O omapass não gera
+chaves GPG; o passo 1 abaixo mostra como criar uma.
+
+## Configurando o pass
+
+Se preferir configurar por fora da interface (ou ainda não tiver uma chave GPG):
+
+**1. Gere uma chave GPG**, caso ainda não tenha uma:
+
+```bash
+gpg --full-generate-key
+```
+
+Siga os prompts (tipo e tamanho da chave, validade, nome, e-mail e senha). Para conferir as chaves disponíveis depois:
+
+```bash
+gpg --list-secret-keys --keyid-format long
+```
+
+**2. Inicialize um password-store** com essa chave:
+
+```bash
+pass init <SEU-GPG-KEY-ID>
+```
+
+Isso cria o store em `~/.password-store`. Para criar em outro lugar, defina `PASSWORD_STORE_DIR` antes de rodar o comando:
+
+```bash
+PASSWORD_STORE_DIR=/caminho/personalizado pass init <SEU-GPG-KEY-ID>
+```
+
+**3. Permita que o gpg-agent aceite a senha via loopback**, para o omapass poder decifrar entradas com a passphrase que já pediu uma vez:
+
+```bash
+echo "allow-loopback-pinentry" >> ~/.gnupg/gpg-agent.conf
+gpg-connect-agent reloadagent /bye
+```
+
+## Entradas
+
+No pass, o formulário de adicionar/editar do omapass só tem Título e Senha, porque o formato do
+pass é bem menos estruturado que o do KeePassXC. Campos como usuário/URL/notas de uma entrada
+existente são preservados ao editá-la, mesmo sem aparecer no formulário.
+
+Na lista, a busca olha só tipo, nome e grupo: login e URL exigiriam abrir cada entrada.
+
+Mensagens de erro que vêm direto do `pass` ou do `gpg` aparecem no idioma dessas ferramentas, não
+no do omapass.
+
+## Migrando um banco KeePassXC para o pass
+
+```bash
+omapass --kdbx2pass banco.kdbx KEYID1 [KEYID2...]
+```
+
+Roda no terminal, sem abrir janela. Inicializa (ou reaponta) o password-store
+padrão para os `KEYID`s informados e importa cada entrada do `.kdbx`, pedindo a
+senha mestra uma única vez. Username/URL/Notas viram metadados nas linhas
+seguintes à senha, no formato convencional do pass; nada é gravado em disco em
+texto puro durante o processo.
