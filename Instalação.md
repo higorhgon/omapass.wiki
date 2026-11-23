@@ -66,7 +66,8 @@ O omapass compila no Ubuntu 24.04 LTS com:
 sudo apt install build-essential cmake pkg-config qmake6 qt6-base-dev \
   qt6-declarative-dev qt6-tools-dev qml6-module-qtquick \
   qml6-module-qtquick-controls qml6-module-qtquick-templates \
-  qml6-module-qtquick-window qml6-module-qtqml-workerscript qml6-module-qttest \
+  qml6-module-qtquick-window qml6-module-qtquick-dialogs qml6-module-qtquick-layouts \
+  qml6-module-qtqml-workerscript qml6-module-qttest \
   libgl-dev libbotan-2-dev zlib1g-dev libminizip-dev libpcsclite-dev \
   libusb-1.0-0-dev libreadline-dev libxkbcommon-dev
 ```
