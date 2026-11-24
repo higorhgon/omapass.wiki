@@ -3,10 +3,12 @@ formatos 3.1 e 4, com AES-256, ChaCha20 ou Twofish e AES-KDF, Argon2d ou Argon2i
 protegidos por arquivo-chave ou por chave de hardware (YubiKey) ainda não são suportados, só
 senha.
 
-## Onde ele procura
+## Como o banco entra na lista
 
-Qualquer arquivo `.kdbx` dentro do diretório de busca (`path` no `config.toml`, padrão: o
-diretório home) aparece na lista como `[KeePassXC]`. Veja [Configuração](Configuração).
+Um `.kdbx` aparece na lista como `[KeePassXC]` quando foi criado pelo omapass, quando você o
+escolheu com **Selecionar arquivo .kdbx existente…** ou quando a busca automática, que vem
+desligada, o acha no diretório de busca. Abrir um `.kdbx` pelo gerenciador de arquivos, ou rodar
+`omapass arquivo.kdbx`, vai direto para o desbloqueio. Veja [Bancos](Bancos).
 
 ## Criando um banco
 
@@ -23,6 +25,12 @@ trocar o arquivo, o omapass o lê de novo antes de mexer, em vez de sobrescrever
 
 As URLs adicionais ficam nos atributos `KP2A_URL`, `KP2A_URL_1`…, os mesmos que o KeePassXC usa;
 veja [URLs adicionais](URLs-adicionais).
+
+## Chaves SSH
+
+Entradas com a chave como anexo e um `KeeAgent.settings`, o formato do KeePassXC, podem ir para o
+agente SSH. Chaves novas cadastradas pelo omapass são gravadas nesse mesmo formato. Veja
+[Agente SSH](Agente-SSH).
 
 ## OTP e ícones
 

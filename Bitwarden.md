@@ -32,7 +32,8 @@ Uma pasta `Trabalho/Email` é o grupo `Trabalho/Email`. Aparecem itens do tipo l
 cartões, identidades e notas seguras ficam de fora.
 
 Numa chave SSH, copiar a senha copia a chave privada, já pronta (quebras de linha LF e newline
-final) para gravar num arquivo. Itens com o mesmo nome na mesma pasta ganham o começo do id entre
+final) para gravar num arquivo. As chaves SSH também podem ir direto para o agente; veja
+[Agente SSH](Agente-SSH). Itens com o mesmo nome na mesma pasta ganham o começo do id entre
 colchetes (`Email [1a2b3c4d]`) para se distinguirem.
 
 ## Editando e excluindo

@@ -12,8 +12,10 @@
 - [1Password](1Password)
 
 **Recursos**
+- [Bancos](Bancos)
 - [Desbloqueio por PIN](Desbloqueio-por-PIN)
 - [TOTP](TOTP)
+- [Agente SSH](Agente-SSH)
 - [Ícones](Ícones)
 - [Navegador](Navegador)
 - [URLs adicionais](URLs-adicionais)

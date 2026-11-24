@@ -31,6 +31,10 @@ módulo de rede do Qt (que já vem no `qt6-base`); o `bitwarden-cli` não é mai
 - Uma conta em que você possa usar a senha mestra e a Secret Key (as contas que entram só por SSO não têm senha mestra, e o `op` não as adiciona desse jeito).
 - `script`, do `util-linux` (presente em qualquer instalação). O `op` só pergunta o código de verificação em duas etapas quando está falando com um terminal, então o omapass empresta um a ele. Sem o `script`, contas sem duas etapas continuam abrindo normalmente.
 
+**Agente SSH** (opcional): as ferramentas do OpenSSH (`ssh-agent`, `ssh-add` e `ssh-keygen`). No
+Arch, o `PKGBUILD` também gera o pacote opcional `omapass-ssh-askpass-git`, que registra o omapass
+como janela de confirmação do OpenSSH. Veja [Agente SSH](Agente-SSH).
+
 ### Conferindo o que foi encontrado
 
 `omapass --doctor` lista o que foi encontrado no sistema e para que serve cada coisa. É o

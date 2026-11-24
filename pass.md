@@ -1,7 +1,8 @@
-O omapass encontra qualquer diretório com `.gpg-id` dentro do diretório de busca (`path` no
-`config.toml`, veja [Configuração](Configuração)) e o mostra como `[pass]`. O `~/.password-store`
-convencional é sempre verificado, mesmo que `path` aponte para outro lugar. Dá para ter vários
-password-stores em locais diferentes.
+Um password-store aparece na lista como `[pass]` quando foi criado pelo omapass, quando você o
+escolheu com **Selecionar diretório pass existente…** ou quando a busca automática, que vem
+desligada, acha um diretório com `.gpg-id` no diretório de busca. Com a busca ligada, o
+`~/.password-store` convencional é sempre verificado. Dá para ter vários password-stores em locais
+diferentes; veja [Bancos](Bancos).
 
 Ao abrir, o omapass pede a passphrase GPG, guarda só durante a sessão e decifra as entradas com
 ela. Os requisitos estão em [Instalação](Instalação#o-que-cada-backend-precisa).

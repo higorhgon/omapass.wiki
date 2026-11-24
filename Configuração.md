@@ -1,5 +1,5 @@
 `Ctrl+O` abre as configurações dentro do omapass, de qualquer tela. O modal edita o
-`config.toml` e aplica na hora o diretório de busca, a ordenação por uso, o auto-lock, a lista
+`config.toml` e aplica na hora a busca automática de bancos, o diretório de busca, a ordenação por uso, o auto-lock, a lista
 de palavras do gerador e os ícones dos sites, que são as opções que valem sem reiniciar. Tema e idioma continuam só no
 arquivo, porque são lidos uma vez na abertura.
 
@@ -29,6 +29,7 @@ Em `~/.config/omapass/`:
 
 ```toml
 [general]
+auto_search = false
 path = "~/docs/keepass"
 recency = true
 theme = "default"
@@ -43,9 +44,12 @@ download = false
 duckduckgo = false
 ```
 
-`path` define onde o omapass procura tanto arquivos `.kdbx` quanto password-stores do pass
-(diretórios com `.gpg-id`). O padrão é o diretório home. O `~/.password-store` convencional é
-sempre verificado, mesmo que `path` aponte para outro lugar.
+`auto_search` liga a busca automática de bancos ao abrir o omapass. Vem desligada; sem ela, a lista
+mostra só os bancos criados ou escolhidos pela interface e as contas. Veja [Bancos](Bancos).
+
+`path` define onde a busca automática procura tanto arquivos `.kdbx` quanto password-stores do
+pass (diretórios com `.gpg-id`). O padrão é o diretório home. Com a busca ligada, o
+`~/.password-store` convencional é sempre verificado, mesmo que `path` aponte para outro lugar.
 
 `language` controla o idioma da interface, em ordem de prioridade: (1) valor explícito no
 config.toml (`"pt-BR"`/`"en"`); (2) com `"auto"` ou sem a chave, o `$LANG`/`$LC_ALL` do sistema;
@@ -114,43 +118,8 @@ com ele, sem reiniciar.
 O tamanho do texto segue o do desktop, ao vivo: `omarchy display text size`
 ou o `text-scaling-factor` do GNOME.
 
-## Agente SSH no Omarchy
+## SSH
 
-Para o omapass e o comando `ssh` usarem o mesmo agente OpenSSH em todos os logins,
-configure o socket uma vez no ambiente da sessão. Estes passos se aplicam ao Omarchy
-com UWSM e à unidade de usuário `ssh-agent.socket` do OpenSSH.
-
-1. Habilite o socket para os próximos logins e ative-o na sessão atual:
-
-   ```bash
-   systemctl --user enable --now ssh-agent.socket
-   ```
-
-2. Crie o diretório com `mkdir -p ~/.config/uwsm/env.d`. No arquivo
-   `~/.config/uwsm/env.d/60-ssh-agent`, salve a linha abaixo:
-
-   ```sh
-   export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
-   ```
-
-3. Saia da sessão gráfica e entre novamente. Em um terminal, execute `ssh-add -l`.
-   A mensagem `The agent has no identities.` indica que a conexão funcionou e o agente
-   ainda está vazio.
-
-4. No omapass, abra o menu de contexto da chave SSH e adicione-a ao agente.
-   Execute `ssh-add -l` novamente para conferir a impressão digital. Se a chave pública
-   correspondente estiver autorizada no servidor, conecte-se com `ssh usuario@servidor`.
-
-### Pedir confirmação a cada uso
-
-Para aprovar o uso da chave em uma janela, instale o pacote opcional no Arch Linux ou no Omarchy:
-
-```sh
-sudo pacman -S --needed x11-ssh-askpass
-```
-
-No menu da entrada, abra **Opções do agente SSH**, marque **Pedir confirmação a cada uso** e salve. Se a chave já estiver no agente, remova-a pelo menu e adicione-a novamente. Na próxima conexão, o agente abrirá uma janela para você autorizar o uso da chave.
-
-O omapass guarda essa opção por entrada. Se duas entradas usam a mesma chave, vale a configuração da entrada que você usou para carregá-la no agente.
-
-Se o SSH mostrar `agent refused operation` e a janela não aparecer, consulte o log com `journalctl --user -u ssh-agent.service -b`. A mensagem `exec(/usr/lib/ssh/ssh-askpass): No such file or directory` indica que falta o programa de confirmação. No Arch, o pacote acima fornece esse arquivo.
+A seção SSH do modal liga o `ssh-agent` da sessão e o omapass como janela de confirmação
+(`SSH_ASKPASS`). O passo a passo, os arquivos que cada opção grava e o que fazer quando algo não
+funciona estão em [Agente SSH](Agente-SSH).

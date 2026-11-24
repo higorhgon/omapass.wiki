@@ -99,12 +99,13 @@ acesso ao arquivo quantas entradas existem e o padrão de uso.
 
 ## Travamento
 
-- **Bloqueio manual**: `ESC` ou `q` com um banco aberto o travam na hora, pelo mesmo caminho do
-  auto-lock: o `Vault` é descartado da memória e a interface volta para a lista de bancos. Na
-  lista, as mesmas teclas fecham o omapass.
-- **Auto-lock por inatividade**: por padrão, 10 minutos sem uso travam o banco desbloqueado. O
-  `Vault` (senha/passphrase incluída) é descartado da memória e a interface volta para a tela de
-  bancos, pedindo para desbloquear de novo. Ajustável (ou desativável) via `lock_minutes` no
+- **Bloqueio manual**: `ESC`, `q` ou o cadeado do cabeçalho travam na hora o banco que está na
+  tela, pelo mesmo caminho do auto-lock: o `Vault` é descartado da memória. Com
+  [outros bancos abertos](Bancos#vários-bancos-abertos), eles continuam abertos. Na lista, as
+  mesmas teclas fecham o omapass.
+- **Auto-lock por inatividade**: por padrão, 10 minutos sem uso travam todos os bancos
+  desbloqueados. Os `Vault`s (senha/passphrase incluída) são descartados da memória e a interface
+  volta para a tela de bancos, pedindo para desbloquear de novo. Ajustável (ou desativável) via `lock_minutes` no
   `config.toml` (veja [Configuração](Configuração)).
 - **Fecha ao travar a tela do sistema**: quando a sessão do desktop é bloqueada, o omapass fecha
   por completo (não só trava), para não deixar um banco desbloqueado atrás da tela de bloqueio.
@@ -112,6 +113,16 @@ acesso ao arquivo quantas entradas existem e o padrão de uso.
   no Hyprland/Omarchy, que não passa pelo logind para travar a tela, consulta
   `omarchy-hyprland-session-locked` a cada 2s. Sem nenhum dos dois, esse fechamento não acontece
   (o auto-lock por inatividade continua funcionando).
+
+## Agente SSH
+
+A chave privada vai para o `ssh-add` pela entrada padrão, nunca por arquivo em disco nem por
+argumento de processo. Ao travar o banco ou fechar o omapass, as chaves que ele adicionou saem do
+agente. Enquanto estão lá, qualquer programa da sua sessão com acesso ao `SSH_AUTH_SOCK` pode usá-las
+(sem ver a chave privada); a confirmação a cada uso e o tempo de vida limitam isso.
+
+As opções de cada chave ficam nas configurações do omapass, sob um resumo SHA-256 do banco e da
+chave, para o arquivo não listar quais chaves você tem. Veja [Agente SSH](Agente-SSH).
 
 ## Navegador
 
