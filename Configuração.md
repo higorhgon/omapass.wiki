@@ -140,3 +140,17 @@ com UWSM e à unidade de usuário `ssh-agent.socket` do OpenSSH.
 4. No omapass, abra o menu de contexto da chave SSH e adicione-a ao agente.
    Execute `ssh-add -l` novamente para conferir a impressão digital. Se a chave pública
    correspondente estiver autorizada no servidor, conecte-se com `ssh usuario@servidor`.
+
+### Pedir confirmação a cada uso
+
+Para aprovar o uso da chave em uma janela, instale o pacote opcional no Arch Linux ou no Omarchy:
+
+```sh
+sudo pacman -S --needed x11-ssh-askpass
+```
+
+No menu da entrada, abra **Opções do agente SSH**, marque **Pedir confirmação a cada uso** e salve. Se a chave já estiver no agente, remova-a pelo menu e adicione-a novamente. Na próxima conexão, o agente abrirá uma janela para você autorizar o uso da chave.
+
+O omapass guarda essa opção por entrada. Se duas entradas usam a mesma chave, vale a configuração da entrada que você usou para carregá-la no agente.
+
+Se o SSH mostrar `agent refused operation` e a janela não aparecer, consulte o log com `journalctl --user -u ssh-agent.service -b`. A mensagem `exec(/usr/lib/ssh/ssh-askpass): No such file or directory` indica que falta o programa de confirmação. No Arch, o pacote acima fornece esse arquivo.
