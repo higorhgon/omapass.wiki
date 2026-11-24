@@ -3,7 +3,7 @@ O omapass é um gerenciador de senhas em C++ com interface Qt Quick, feito para 
 ## Instalação e uso
 
 - [Instalação](Instalação): requisitos, Ubuntu, AppImage, Windows, macOS e pacote do Arch
-- [Configuração](Configuração): `config.toml`, cores, fonte e tamanho do texto
+- [Configuração](Configuração): o modal de configurações, `config.toml`, cores, fonte e tamanho do texto
 - [Atalhos](Atalhos)
 
 ## Backends

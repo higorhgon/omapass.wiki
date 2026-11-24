@@ -41,15 +41,18 @@ daquele cofre.
 ## Itens
 
 Só logins e senhas aparecem. Cartões, identidades, notas seguras e chaves SSH ficam de fora,
-porque o formulário do omapass (título, usuário, senha, URL e notas) não daria conta de
-reescrevê-los. Itens com o mesmo título no mesmo grupo ganham o começo do id entre colchetes
-(`Netflix [1a2b3c4d]`).
+porque o formulário do omapass não tem os campos deles e não daria conta de reescrevê-los. Por
+isso as chaves SSH do 1Password também não vão para o [agente SSH](Agente-SSH) do omapass (o
+1Password tem o próprio). Itens com o mesmo título no mesmo grupo ganham o começo do id entre
+colchetes (`Netflix [1a2b3c4d]`).
 
 O formulário mexe em título, etiqueta, usuário, senha, OTP, URL principal,
-[URLs adicionais](URLs-adicionais) e notas; seções e campos personalizados ficam como estavam. O OTP é o primeiro campo do tipo OTP do item,
-que mantém id, seção e rótulo ao ser trocado; veja [TOTP](TOTP). Entradas com passkey são somente-leitura
-no omapass: o `op` não sabe reescrever uma passkey a partir de um template, e editar a destruiria.
-Use o aplicativo do 1Password para essas.
+[URLs adicionais](URLs-adicionais) e notas; seções e campos personalizados ficam como estavam. O
+OTP é o primeiro campo do tipo OTP do item, que mantém id, seção e rótulo ao ser trocado; veja
+[TOTP](TOTP).
+
+Entradas com passkey são somente-leitura no omapass: o `op` não sabe reescrever uma passkey a
+partir de um template, e editar a destruiria. Use o aplicativo do 1Password para essas.
 
 Excluir manda o item para "Excluídos recentemente" (recuperável pelos aplicativos do 1Password por
 30 dias).

@@ -21,7 +21,8 @@ Um banco sem escolha própria segue duas regras:
 
 ```toml
 [icons]
-download = true
+# true liga a busca nos bancos que não têm escolha própria.
+download = false
 # Se o site não tiver ícone, perguntar ao DuckDuckGo (que fica sabendo do endereço).
 duckduckgo = false
 ```

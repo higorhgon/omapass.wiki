@@ -77,5 +77,6 @@ omapass --kdbx2pass banco.kdbx KEYID1 [KEYID2...]
 Roda no terminal, sem abrir janela. Inicializa (ou reaponta) o password-store
 padrão para os `KEYID`s informados e importa cada entrada do `.kdbx`, pedindo a
 senha mestra uma única vez. Username/URL/Notas viram metadados nas linhas
-seguintes à senha, no formato convencional do pass, e o OTP vira a linha
-`otpauth://` do pass-otp. Nada é gravado em disco em texto puro durante o processo.
+seguintes à senha, no formato convencional do pass. As URLs adicionais viram linhas `url:` a
+mais, e o OTP vira a linha `otpauth://` do pass-otp. Nada é gravado em disco em texto puro durante
+o processo.

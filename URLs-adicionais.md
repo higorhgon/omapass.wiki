@@ -21,8 +21,9 @@ principal).
 
 ## Na busca e no navegador
 
-A busca da lista também olha as URLs adicionais, e a [integração com o navegador](Navegador)
-oferece a entrada em qualquer um dos endereços.
+A busca da lista também olha as URLs adicionais (menos no pass, em que a busca não olha URL
+nenhuma), e a [integração com o navegador](Navegador) oferece a entrada em qualquer um dos
+endereços.
 
 ## Onde cada backend guarda
 

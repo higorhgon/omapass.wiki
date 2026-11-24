@@ -1,4 +1,4 @@
-O omapass atende a extensão **KeePassXC-Browser** no lugar do KeePassXC. A extensão preenche
+O omapass atende a extensão KeePassXC-Browser no lugar do KeePassXC. A extensão preenche
 login, senha e código TOTP nos sites e oferece salvar os logins novos, com qualquer um dos quatro
 backends. Funciona no Firefox, LibreWolf, Zen, Chrome, Chromium, Brave, Vivaldi e Edge. Por
 enquanto, só no Linux.

@@ -1,22 +1,29 @@
-`Ctrl+O` abre as configurações dentro do omapass, de qualquer tela. O modal edita o
-`config.toml` e aplica na hora a busca automática de bancos, o diretório de busca, a ordenação por uso, o auto-lock, a lista
-de palavras do gerador e os ícones dos sites, que são as opções que valem sem reiniciar. Tema e idioma continuam só no
-arquivo, porque são lidos uma vez na abertura.
+`Ctrl+O` abre as configurações, de qualquer tela. O modal tem as seções Geral, Bloqueio, Ícones,
+Navegador, Gerador de senhas e SSH, e o omapass aplica as mudanças sem precisar reiniciar. Tema e
+idioma ficam só no `config.toml`, porque são lidos uma vez, na abertura.
 
-Ao gravar, só os valores dessas chaves mudam; comentários, ordem das linhas e chaves que o
-omapass não conhece ficam como estavam. O botão **Escolher…** ao lado do diretório (ou `Ctrl+D`)
-abre o seletor de pastas do sistema, pelo xdg-desktop-portal; o campo continua aceitando um
-caminho digitado. O botão ao lado da lista de palavras (ou `Ctrl+F`) escolhe um arquivo seu. O
-arquivo escolhido é copiado para `~/.config/omapass/wordlists/` e o
-caminho da cópia é gravado, assim a lista continua valendo se você mover ou apagar o original.
-Listas com menos de 1.296 palavras (o mínimo para a frase ter força) são recusadas na hora, com o
-número de palavras na mensagem.
+Ao gravar, só os valores dessas opções mudam no arquivo; comentários, ordem das linhas e chaves
+que o omapass não conhece ficam como estavam.
+
+O botão **Escolher…** ao lado do diretório (ou `Ctrl+D`) abre o seletor de pastas do sistema,
+pelo xdg-desktop-portal; o campo continua aceitando um caminho digitado. O botão ao lado da lista
+de palavras (ou `Ctrl+F`) escolhe um arquivo seu. O arquivo é copiado para
+`~/.config/omapass/wordlists/` e o caminho da cópia é gravado, assim a lista continua valendo se
+você mover ou apagar o original. Listas com menos de 1.296 palavras (o mínimo para a frase ter
+força) são recusadas na hora, com o número de palavras na mensagem.
+
+As seções Ícones, Navegador e SSH estão explicadas em [Ícones](Ícones), [Navegador](Navegador) e
+[Agente SSH](Agente-SSH).
 
 ## Arquivos
 
 Em `~/.config/omapass/`:
 
-- `config.toml`: caminho de busca, recency, tema ativo, idioma, tempo de auto-lock, lista de palavras do gerador e ícones dos sites
+- `config.toml`: as opções que você edita (veja abaixo)
+- `omapass.conf`: o que o omapass guarda sozinho, como os bancos escolhidos pela interface, as
+  opções de cada chave SSH, a escolha de ícones dos bancos que não são KeePass e o contador de
+  tentativas do PIN
+- `history` e `.history_key`: o histórico de uso que ordena a lista (veja [Segurança](Segurança#histórico-de-uso))
 - `themes/*.toml`: sobreposições de cores
 - `wordlists/*`: listas de palavras trazidas pelo modal de configurações
 
@@ -57,15 +64,18 @@ config.toml (`"pt-BR"`/`"en"`); (2) com `"auto"` ou sem a chave, o `$LANG`/`$LC_
 traduzido; mensagens de erro que vêm direto do `pass` ou do `gpg` continuam no idioma dessas
 ferramentas.
 
-`lock_minutes` define, em minutos, quanto tempo de inatividade até o banco desbloqueado ser
-travado (a interface volta para a tela de bancos, pedindo a senha de novo). Sem a chave, o padrão
-é 10. `lock_minutes = false` desativa o auto-lock, e o banco fica desbloqueado enquanto o omapass
-estiver aberto.
+`recency` ordena a lista pelo uso (frequência e recência), a partir do histórico local.
+
+`lock_minutes` define, em minutos, quanto tempo de inatividade até os bancos desbloqueados serem
+travados (a interface volta para a tela de bancos, pedindo a senha de novo). Sem a chave, o padrão
+é 10. `lock_minutes = false` desativa o auto-lock, e os bancos ficam desbloqueados enquanto o
+omapass estiver aberto.
 
 `wordlist` escolhe a lista de palavras do gerador; veja [Gerador de senhas](Gerador-de-senhas#listas-de-palavras).
 
-`[icons]` liga os ícones dos sites na lista (`download`) e, como alternativa para sites sem ícone,
-o serviço do DuckDuckGo (`duckduckgo`). Os dois vêm desligados; veja [Ícones](Ícones).
+`[icons]` é o padrão dos bancos que não têm escolha própria: `download` busca os ícones dos sites e
+`duckduckgo` pergunta ao DuckDuckGo pelos sites sem ícone. Os dois vêm desligados. Cada banco pode
+ter a própria escolha; veja [Ícones](Ícones).
 
 ## Cores
 

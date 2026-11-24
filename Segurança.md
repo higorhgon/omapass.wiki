@@ -82,7 +82,8 @@ entrada recebem só o código atual e o tempo restante.
 
 ## Ícones dos sites
 
-Vêm desligados. Ligados, o omapass consulta cada site que tem uma entrada pelo ícone dele. Só a
+A busca é ligada por banco e vem desligada, a não ser num `.kdbx` que já tem ícones gravados (veja
+[Ícones](Ícones)). Ligada, o omapass consulta cada site que tem uma entrada pelo ícone dele. Só a
 origem da URL sai do computador (esquema, host e porta), nunca o caminho, a query ou outro dado da
 entrada, e os pedidos não levam cookies. Com a opção do DuckDuckGo marcada, o serviço de ícones do
 DuckDuckGo fica sabendo dos sites que não têm ícone próprio.
@@ -99,14 +100,14 @@ acesso ao arquivo quantas entradas existem e o padrão de uso.
 
 ## Travamento
 
-- **Bloqueio manual**: `ESC`, `q` ou o cadeado do cabeçalho travam na hora o banco que está na
+- **Bloqueio manual**: `Esc`, `q` ou o cadeado do cabeçalho travam na hora o banco que está na
   tela, pelo mesmo caminho do auto-lock: o `Vault` é descartado da memória. Com
   [outros bancos abertos](Bancos#vários-bancos-abertos), eles continuam abertos. Na lista, as
   mesmas teclas fecham o omapass.
 - **Auto-lock por inatividade**: por padrão, 10 minutos sem uso travam todos os bancos
   desbloqueados. Os `Vault`s (senha/passphrase incluída) são descartados da memória e a interface
-  volta para a tela de bancos, pedindo para desbloquear de novo. Ajustável (ou desativável) via `lock_minutes` no
-  `config.toml` (veja [Configuração](Configuração)).
+  volta para a tela de bancos, pedindo para desbloquear de novo. Ajustável (ou desativável) via
+  `lock_minutes` no `config.toml` (veja [Configuração](Configuração)).
 - **Fecha ao travar a tela do sistema**: quando a sessão do desktop é bloqueada, o omapass fecha
   por completo (não só trava), para não deixar um banco desbloqueado atrás da tela de bloqueio.
   Ele reage ao sinal `Lock` do logind (GNOME, KDE, qualquer setup com `loginctl lock-session`) e,

@@ -40,8 +40,8 @@ colchetes (`Email [1a2b3c4d]`) para se distinguirem.
 
 O formulário mexe em nome, pasta, usuário, senha, OTP, URL, [URLs adicionais](URLs-adicionais) e
 notas; campos personalizados, passkeys e anexos do item ficam como estavam. O OTP é o campo TOTP
-do login; veja [TOTP](TOTP). Trocar a senha
-guarda a anterior no histórico de senhas do item, como os clientes oficiais fazem.
+do login; veja [TOTP](TOTP). Trocar a senha guarda a anterior no histórico de senhas do item, como
+os clientes oficiais fazem.
 
 Excluir manda o item para a lixeira do Bitwarden (recuperável pelo cofre web por 30 dias).
 

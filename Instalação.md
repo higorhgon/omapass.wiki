@@ -8,9 +8,8 @@
 - Botan 3 (`botan` no Arch/Omarchy) ou Botan 2.19+ (`libbotan-2-dev` no Ubuntu 24.04 LTS, que ainda não tem o 3), usado na criptografia dos bancos KeePass e das contas Bitwarden
 - ZLIB (`zlib` / `zlib1g-dev`), para a compressão dos bancos `.kdbx`
 
-A busca por bancos usa [`fd`](https://github.com/sharkdp/fd) quando disponível
-(bem mais rápido em um diretório home inteiro) e cai para uma varredura própria
-quando não está instalado.
+A [busca automática de bancos](Bancos), quando ligada, usa o [`fd`](https://github.com/sharkdp/fd)
+se estiver instalado (bem mais rápido num diretório home inteiro) e, sem ele, uma varredura própria.
 
 ### O que cada backend precisa
 
@@ -128,7 +127,8 @@ mingw32-make release
 
 No Windows funcionam os bancos KeePass (`.kdbx`) e as contas Bitwarden, que o omapass trata
 sozinho. O que depende de programas do Linux fica de fora: o `pass` e o `gpg`
-(se estiverem no PATH, funcionam), o PIN (`secret-tool`) e a trava de sessão do desktop. O
+(se estiverem no PATH, funcionam), o PIN (`secret-tool`), a trava de sessão do desktop, a
+integração com o navegador e o agente SSH. O
 claro/escuro e o idioma vêm do Windows (o `config.toml` ainda manda); a escala do texto do
 desktop não é lida. A configuração fica em
 `%USERPROFILE%\.config\omapass`.
