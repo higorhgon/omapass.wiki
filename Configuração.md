@@ -1,6 +1,7 @@
 `Ctrl+O` abre as configurações, de qualquer tela. O modal tem as seções Geral, Bloqueio, Ícones,
-Navegador, Gerador de senhas e SSH, e o omapass aplica as mudanças sem precisar reiniciar. Tema e
-idioma ficam só no `config.toml`, porque são lidos uma vez, na abertura.
+Navegador, SSH, Gerador de senhas e, no AppImage, Windows e macOS, Atualizações. O omapass aplica
+as mudanças sem precisar reiniciar. Tema e idioma ficam só no `config.toml`, porque são lidos uma
+vez, na abertura.
 
 Ao gravar, só os valores dessas opções mudam no arquivo; comentários, ordem das linhas e chaves
 que o omapass não conhece ficam como estavam.
@@ -133,3 +134,9 @@ ou o `text-scaling-factor` do GNOME.
 A seção SSH do modal liga o `ssh-agent` da sessão e o omapass como janela de confirmação
 (`SSH_ASKPASS`). O passo a passo, os arquivos que cada opção grava e o que fazer quando algo não
 funciona estão em [Agente SSH](Agente-SSH).
+
+## Atualizações
+
+Nos pacotes independentes (AppImage, Windows e macOS), a seção **Atualizações** mostra a versão
+atual, permite checar se saiu versão nova e inicia a atualização. No Arch Linux, essa seção não
+aparece. Veja [Atualizações](Instalação#atualizações).

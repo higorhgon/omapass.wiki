@@ -141,6 +141,27 @@ palavras. O app recebe assinatura ad hoc e é distribuído sem notarização da 
 
 ## Empacotando para o Arch
 
-`packaging/PKGBUILD` monta um pacote a partir do HEAD do repositório
-(`makepkg -si` dentro dele). Quando houver versões marcadas, ele vira um
-`omapass` comum com tarball e `pkgver` fixo.
+`packaging/PKGBUILD` monta dois pacotes a partir do HEAD do repositório
+(`makepkg -si` dentro dele): `omapass-git` e o opcional `omapass-ssh-askpass-git`.
+Quando houver versões marcadas, ele vira um `omapass` comum com tarball e `pkgver` fixo.
+
+## Atualizações
+
+No AppImage (Linux), no Windows e no macOS, o omapass procura versões novas nas releases do GitHub
+logo depois de abrir. Quando encontra uma, mostra uma barra discreta no topo da janela com o botão
+**Atualizar agora**. Você também pode checar a qualquer hora em `Ctrl+O`, na seção **Atualizações**.
+
+Antes de instalar, o omapass baixa o arquivo `SHA256SUMS` da release e confere o hash do pacote. Se
+o hash não bater, ele apaga o arquivo baixado e cancela.
+
+O que acontece em cada sistema ao clicar em **Atualizar agora**:
+
+- **Linux (AppImage)**: baixa o novo `.AppImage` na mesma pasta, troca pelo arquivo atual, abre a
+  versão nova e fecha a antiga. Se a pasta for somente leitura, ele avisa que não tem permissão.
+- **Windows**: baixa o instalador `-setup.exe` na pasta temporária, abre o instalador e fecha o
+  omapass para os arquivos poderem ser substituídos.
+- **macOS**: baixa o `.dmg` em `Downloads` e abre a imagem no Finder para você arrastar o
+  **Omapass.app** para **Aplicativos**.
+
+No Arch Linux e em outras instalações via pacote da distribuição, o atualizador fica oculto e não
+faz consultas na rede, porque quem cuida das atualizações é o gerenciador de pacotes.

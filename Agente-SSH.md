@@ -58,9 +58,10 @@ Depois, saia da sessão gráfica e entre de novo.
 ## Usando
 
 No menu de uma chave SSH (`Espaço` ou botão direito), aparece **Adicionar ao agente SSH** ou
-**Remover do agente SSH**, conforme a chave esteja ou não no agente. Depois de adicionar,
-`ssh-add -l` mostra a impressão digital, e `ssh usuario@servidor` usa a chave se a pública estiver
-autorizada no servidor.
+**Remover do agente SSH**, conforme a chave esteja ou não no agente. A checagem olha as chaves
+públicas carregadas no agente, então duas entradas com a mesma chave (ou uma chave adicionada pelo
+terminal) já aparecem como carregadas. Depois de adicionar, `ssh-add -l` mostra a impressão digital,
+e `ssh usuario@servidor` usa a chave se a pública estiver autorizada no servidor.
 
 Em **Opções do agente SSH**, no mesmo menu:
 
