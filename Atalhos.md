@@ -20,7 +20,7 @@ filtra: digite parte de uma tecla ou de uma ação.
 | `Tab` | Ver os detalhes da entrada |
 | `Espaço` | Menu de ações |
 | `Ctrl+A` / `Ctrl+E` / `Ctrl+X` | Adicionar / editar / excluir (na tela de bancos, `Ctrl+A` cria um banco e `Ctrl+X` sai de uma conta Bitwarden ou 1Password) |
-| `Ctrl+G` | Gerar senha |
+| `Ctrl+G` | Gerar senha (também na tela de bancos, sem banco aberto; veja [Gerador de senhas](Gerador-de-senhas)) |
 | `Ctrl+I` | Ativar o desbloqueio por PIN do banco aberto; com ele ativo, pede confirmação para desativar |
 | `Ctrl+O` | Abrir as configurações |
 | `?` | Lista de atalhos (na busca, use `Ctrl+?`) |
