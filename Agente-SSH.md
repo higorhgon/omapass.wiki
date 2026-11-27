@@ -16,7 +16,8 @@ sem passar por arquivo em disco.
 
 ## Cadastrando uma chave
 
-No KeePass e no Bitwarden, `Ctrl+A` deixa escolher entre login e chave SSH. Uma chave SSH pede a
+No KeePass e no Bitwarden, `Ctrl+N` deixa escolher entre login e chave SSH (no Bitwarden, também
+nota segura, cartão e identidade). Uma chave SSH pede a
 chave privada e, opcionalmente, a pública; em branco, a pública é tirada da privada. Se as duas
 não forem do mesmo par, o omapass não salva. No KeePass, a chave vira o anexo `id_ssh` com um
 `KeeAgent.settings`, que o KeePassXC também lê.
@@ -95,6 +96,10 @@ sessão e entre de novo, ou reinicie o `ssh-agent`. `omapass --uninstall-ssh-ask
 A janela tem **Permitir** e **Recusar** e também atende os outros pedidos do OpenSSH, como a frase
 secreta de uma chave em arquivo. O `make install` instala o atalho `omapass-ssh-askpass`, que abre
 só essa janela (o mesmo que `omapass --ssh-askpass`).
+
+A janela de confirmação tem a classe `omapass-askpass`, diferente da janela principal (`omapass`),
+para não herdar as regras de janela dela. Ela tem tamanho fixo e abre flutuando no Hyprland; para
+uma regra só dela, use `class:^(omapass-askpass)$`.
 
 No Arch, o `PKGBUILD` gera um pacote opcional, `omapass-ssh-askpass-git`, que registra o omapass
 como `/usr/lib/ssh/ssh-askpass`, o programa que o OpenSSH procura quando `SSH_ASKPASS` não está

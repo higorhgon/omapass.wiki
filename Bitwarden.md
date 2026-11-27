@@ -5,7 +5,7 @@ mesmo tempo, inclusive em servidores diferentes.
 
 ## Adicionando a conta
 
-`Ctrl+A` → **Bitwarden** → servidor, e-mail e senha mestra. O servidor vem preenchido com o
+`Ctrl+N` → **Bitwarden** → servidor, e-mail e senha mestra. O servidor vem preenchido com o
 último usado (`bitwarden.com` da primeira vez); para um Vaultwarden, troque pelo endereço dele
 (`https://vault.exemplo.com`, ou só `vault.exemplo.com`, que o `https://` é suposto).
 
@@ -21,29 +21,80 @@ A conta aparece na lista com o e-mail (e o servidor, quando não é o bitwarden.
 só a senha mestra. O omapass decifra a cópia local que ele mesmo guarda, sem tocar na rede,
 então a lista aparece em uma fração de segundo e funciona sem internet.
 
-A sincronização com o servidor roda logo em seguida, em segundo plano; o rodapé indica enquanto
-isso acontece, e alterações esperam terminar. Se a sessão tiver sido encerrada no servidor (pelo
-cofre web, ou com a troca da senha mestra), a sincronização avisa, e abrir a conta de novo leva
-ao login com o e-mail e o servidor preenchidos.
+## Sincronização
 
-## Pastas e itens
+A sincronização com o servidor roda logo depois de abrir, em segundo plano; o rodapé indica enquanto
+isso acontece, e alterações esperam terminar. Depois, o omapass fica conectado ao servidor e recebe
+na hora o que muda por outro cliente (o app do celular, o cofre web, outra máquina), sem precisar
+abrir de novo. `Ctrl+R` sincroniza na mão.
 
-Uma pasta `Trabalho/Email` é o grupo `Trabalho/Email`. Aparecem itens do tipo login e chave SSH;
-cartões, identidades e notas seguras ficam de fora.
+Se a sessão tiver sido encerrada no servidor (pelo cofre web, ou com a troca da senha mestra), a
+sincronização avisa, e abrir a conta de novo leva ao login com o e-mail e o servidor preenchidos.
+
+## Itens
+
+Aparecem logins, chaves SSH, notas seguras, cartões e identidades; a coluna Tipo diz qual é cada
+um. Logins com código de verificação em duas etapas ganham a marca **OTP** ao lado do nome (veja
+[TOTP](TOTP)).
+
+Uma pasta `Trabalho/Email` é o grupo `Trabalho/Email`. Numa conta que faz parte de uma
+organização, a coluna Grupo dá lugar a **Coleções**, com as coleções de cada item; numa conta
+pessoal, a coluna continua sendo Grupo. Pastas, coleções, a lixeira e os Sends também estão no
+[menu lateral](Menu-lateral) (`Ctrl+S`).
 
 Numa chave SSH, copiar a senha copia a chave privada, já pronta (quebras de linha LF e newline
 final) para gravar num arquivo. As chaves SSH também podem ir direto para o agente; veja
 [Agente SSH](Agente-SSH). Itens com o mesmo nome na mesma pasta ganham o começo do id entre
 colchetes (`Email [1a2b3c4d]`) para se distinguirem.
 
-## Editando e excluindo
+Nos detalhes (`Tab`), cada tipo mostra os próprios campos: o número, a validade e o código de um
+cartão; nome, documentos, contato e endereço de uma identidade; o texto de uma nota.
 
-O formulário mexe em nome, pasta, usuário, senha, OTP, URL, [URLs adicionais](URLs-adicionais) e
-notas; campos personalizados, passkeys e anexos do item ficam como estavam. O OTP é o campo TOTP
-do login; veja [TOTP](TOTP). Trocar a senha guarda a anterior no histórico de senhas do item, como
-os clientes oficiais fazem.
+## Adicionando e editando
 
-Excluir manda o item para a lixeira do Bitwarden (recuperável pelo cofre web por 30 dias).
+`Ctrl+N` deixa escolher o tipo: senha (login), SSH, nota segura, cartão ou identidade. O formulário
+mostra os campos de cada tipo:
+
+- **login**: nome, pasta, usuário, senha, OTP, URL, [URLs adicionais](URLs-adicionais) e notas;
+- **nota segura**: nome, pasta e o texto;
+- **cartão**: nome do titular, bandeira, número, mês e ano de validade e código de segurança;
+- **identidade**: tratamento, nome, sobrenome, empresa, e-mail, telefone, endereço, CPF/SSN,
+  passaporte e CNH.
+
+Em todos, **Campos personalizados** lista os campos extras do item, que dá para editar, apagar ou
+acrescentar (**+ Adicionar campo**), marcando **Oculto** para os que guardam segredo. O OTP é o
+campo TOTP do login; veja [TOTP](TOTP). Trocar a senha guarda a anterior no histórico de senhas do
+item, como os clientes oficiais fazem. Passkeys e anexos ficam como estavam.
+
+A pasta tem que existir; uma nova se cria pelo **+** do [menu lateral](Menu-lateral). Em branco, o
+item fica sem pasta. Numa conta com organização, o formulário mostra as coleções para marcar. Um
+item novo com coleções marcadas é criado na organização delas, e só dá para marcar coleções de uma
+mesma organização.
+
+Num item de organização em que você não tem permissão para ver a senha, a senha não pode ser
+copiada, e os campos ocultos aparecem como **Oculto (sem permissão)**.
+
+## Lixeira
+
+Excluir manda o item para a lixeira do Bitwarden, que o apaga de vez depois de 30 dias. A lixeira
+aparece no [menu lateral](Menu-lateral):
+lá, o menu de ações de um item tem **Restaurar da lixeira** e **Excluir permanentemente**, que pede
+confirmação e não pode ser desfeito.
+
+## Bitwarden Send
+
+`Ctrl+Shift+S` (ou o ícone de envio no topo) cria um Send: um texto ou um arquivo que vai para outra
+pessoa por um link. Escolha **Texto** ou **Arquivo** e dê um nome. Ao criar, o link vai para a área de
+transferência. As opções:
+
+- **Ocultar texto por padrão ao abrir o link**, para um texto;
+- **Excluir automaticamente em** 1 hora, 1 dia, 7 dias (o padrão) ou 30 dias;
+- **Máximo de acessos**, **Senha de proteção** e **Notas privadas** (visíveis só para você),
+  todos opcionais;
+- **Ocultar meu e-mail dos destinatários**.
+
+Os Sends da conta ficam em **Sends**, no [menu lateral](Menu-lateral). O menu de ações de um deles
+tem **Copiar link do Send** e a exclusão, que pede confirmação e faz o link parar de funcionar.
 
 ## Saindo da conta
 

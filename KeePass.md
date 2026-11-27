@@ -8,12 +8,19 @@ senha.
 Um `.kdbx` aparece na lista como `[KeePassXC]` quando foi criado pelo omapass, quando você o
 escolheu com **Selecionar arquivo .kdbx existente…** ou quando a busca automática, que vem
 desligada, o acha no diretório de busca. Abrir um `.kdbx` pelo gerenciador de arquivos, ou rodar
-`omapass arquivo.kdbx`, vai direto para o desbloqueio. Veja [Bancos](Bancos).
+`omapass arquivo.kdbx`, vai direto para o desbloqueio. `Ctrl+X` tira o banco da lista sem apagar
+o arquivo. Veja [Bancos](Bancos).
 
 ## Criando um banco
 
-Na tela de bancos, `Ctrl+A` → **KeePassXC** pede o nome do arquivo e a senha mestra. O banco é
+Na tela de bancos, `Ctrl+N` → **KeePassXC** pede o nome do arquivo e a senha mestra. O banco é
 criado em `~/.config/omapass/databases/`.
+
+## Grupos
+
+Os grupos do `.kdbx` aparecem no [menu lateral](Menu-lateral) (`Ctrl+S`), onde também se cria um
+grupo novo (**+**) e se exclui um vazio. Uma entrada sem grupo fica no grupo raiz do banco, como
+no KeePassXC.
 
 ## Gravação
 

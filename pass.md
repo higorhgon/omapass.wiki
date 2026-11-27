@@ -9,9 +9,12 @@ ela. Os requisitos estão em [Instalação](Instalação#o-que-cada-backend-prec
 
 ## Criando um password-store pela interface
 
-Na tela de bancos, `Ctrl+A` → **pass** pede o diretório de destino (com autocomplete dos nomes de
+Na tela de bancos, `Ctrl+N` → **pass** pede o diretório de destino (com autocomplete dos nomes de
 pasta existentes) e uma chave GPG dentre as já presentes no seu chaveiro. O omapass não gera
 chaves GPG; o passo 1 abaixo mostra como criar uma.
+
+Os grupos são os diretórios do password-store. Um grupo novo se cria pelo **+** do
+[menu lateral](Menu-lateral), e uma entrada sem grupo fica na raiz do password-store.
 
 ## Configurando o pass
 

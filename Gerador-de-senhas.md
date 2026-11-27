@@ -10,13 +10,16 @@ pede uma senha.
 
 ## Copiando
 
-**Copiar** (ou `Enter`) copia a senha para a área de transferência, com a mesma limpeza automática
-de 10 segundos das entradas, e o gerador continua aberto, com um aviso de que copiou. Assim, se o
+**Copiar** (ou `Enter`, ou `Ctrl+C`) copia a senha para a área de transferência, com a mesma
+limpeza automática de 10 segundos das entradas, e o gerador continua aberto, com um aviso de que
+copiou. O `Ctrl+C` funciona de qualquer ponto do gerador, inclusive com o cursor num campo; só com
+texto selecionado num campo ele copia esse texto, como em qualquer lugar. Assim, se o
 site pedir a senha de novo depois que a área de transferência foi limpa, ela ainda está ali para
 copiar outra vez. **Fechar** (ou `Esc`) fecha o gerador, e aí a senha se perde.
 
 Dentro do formulário de uma entrada, `Ctrl+G` sobre o campo Senha abre o mesmo gerador. Ali o botão
-é **Usar**: `Enter` preenche o campo e fecha o gerador, sem copiar.
+é **Usar**: `Enter` preenche o campo e fecha o gerador, sem copiar. `Ctrl+C` continua copiando, sem
+preencher nem fechar.
 
 ## Senha
 

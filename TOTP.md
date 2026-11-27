@@ -3,6 +3,9 @@ guardam o segredo, nos quatro backends.
 
 ## Copiando o código
 
+Na lista, uma entrada com OTP ganha a marca **OTP** ao lado do nome. Isso vale para o KeePass, o
+Bitwarden e o 1Password; no pass, a marca exigiria decifrar cada entrada, então não aparece.
+
 Na lista, `Ctrl+T` (a mesma tecla do KeePassXC) ou **Copiar código OTP** no menu de ações copia o
 código atual. Ele passa pelo clipboard como uma senha: marcado como sensível e limpo depois de 10
 segundos.

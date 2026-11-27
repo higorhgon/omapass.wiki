@@ -15,8 +15,11 @@ A opção vem desligada.
 4. Com um banco desbloqueado no omapass, clique em **Conectar** na extensão. O omapass pede um nome
    para a conexão (`firefox-notebook`, por exemplo). Esc recusa.
 
-A extensão fala com o omapass enquanto ele estiver aberto. Com o omapass fechado, ela mostra que
-não está conectada; com o banco travado, avisa que o banco não está aberto.
+Com o omapass fechado, a extensão mostra que não está conectada, e as consultas que ela faz sozinha
+(ao abrir o navegador, ao carregar uma página) não abrem o omapass. Quando você pede para
+desbloquear, clicando no ícone da extensão num campo de login, o omapass é aberto. Com o banco
+travado, a extensão avisa que ele não está aberto, e pedir para desbloquear traz a janela do
+omapass para a frente no Hyprland.
 
 ## Preenchendo
 
@@ -69,8 +72,9 @@ de "ação não suportada" para elas.
 ## Quando não funciona
 
 - **Clicar em Conectar não faz nada:** reinicie o navegador depois de ligar a opção.
-- **A pergunta não aparece:** olhe a janela do omapass. O Hyprland não deixa um programa trazer a
-  própria janela para a frente, então a pergunta pode estar esperando atrás de outra janela.
+- **A pergunta não aparece:** olhe a janela do omapass. Só o pedido de desbloqueio traz a janela
+  para a frente; as outras perguntas (liberar um login, confirmar uma senha nova) podem estar
+  esperando atrás de outra janela.
 - **"Outro programa já está atendendo o navegador":** o KeePassXC está aberto com a integração
   dele ligada. Feche-o e ligue a opção de novo.
 

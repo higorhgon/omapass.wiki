@@ -16,14 +16,25 @@ Com o [`fd`](https://github.com/sharkdp/fd) instalado, a busca fica bem mais rá
 
 ## Escolhendo um banco que já existe
 
-Na tela de bancos, `Ctrl+A` abre o menu de novo banco. As janelas de criação têm um botão para
-usar um banco que já existe, pelo seletor de arquivos do sistema:
+Na tela de bancos, `Ctrl+N` abre o menu de novo banco, com os tipos em ordem alfabética. As
+janelas de criação têm um botão para usar um banco que já existe, pelo seletor de arquivos do
+sistema:
 
-- em **KeePassXC**, **Selecionar arquivo .kdbx existente…**;
+- em **KeePassXC**, **Selecionar arquivo .kdbx existente…**, o primeiro botão da janela;
 - em **pass**, **Selecionar diretório pass existente…**.
 
 O banco escolhido fica registrado nas configurações do omapass e continua na lista nas próximas
 vezes, com ou sem busca automática.
+
+## Tirando um banco da lista
+
+`Ctrl+X` sobre um `.kdbx` na tela de bancos pede confirmação e o tira da lista. O arquivo no disco
+não é apagado. Ele também deixa de aparecer pela busca automática; para trazê-lo de volta, escolha
+o arquivo de novo com **Selecionar arquivo .kdbx existente…**. Um banco aberto não pode ser tirado
+da lista.
+
+Sobre uma conta Bitwarden ou 1Password, `Ctrl+X` sai da conta (veja [Bitwarden](Bitwarden#saindo-da-conta)
+e [1Password](1Password#saindo-de-uma-conta)).
 
 O omapass também se registra como programa para arquivos `.kdbx`. Abrir um `.kdbx` pelo
 gerenciador de arquivos, ou rodar `omapass arquivo.kdbx`, vai direto para o desbloqueio dele.
@@ -31,8 +42,9 @@ gerenciador de arquivos, ou rodar `omapass arquivo.kdbx`, vai direto para o desb
 ## Vários bancos abertos
 
 Dá para deixar mais de um banco desbloqueado ao mesmo tempo. Com um banco aberto, clique no nome
-dele no cabeçalho para ver os outros abertos e escolher para qual ir, ou use `Ctrl+Tab`. **Abrir
-outro banco…**, no mesmo lugar, volta para a lista para desbloquear mais um.
+dele no cabeçalho para ver os outros abertos e escolher para qual ir, ou use `Ctrl+Tab`.
+`Ctrl+1` a `Ctrl+9` vão direto para o primeiro, o segundo… banco aberto, também da tela de bancos.
+**Abrir outro banco…**, no mesmo lugar, volta para a lista para desbloquear mais um.
 
 O travamento funciona assim:
 

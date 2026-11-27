@@ -25,6 +25,11 @@ chega ao servidor. O token de acesso, de curta duração, fica só na memória.
 Enquanto o cofre está aberto, os itens (senhas incluídas) ficam na memória do omapass e são
 descartados ao travar. Alterações são cifradas no omapass antes de sair.
 
+O arquivo de um [Bitwarden Send](Bitwarden#bitwarden-send) é cifrado no omapass antes do envio. Na
+nuvem oficial, o servidor devolve um endereço do Azure para onde mandar o arquivo; o omapass só
+aceita `https` em `*.blob.core.windows.net`, na porta 443 e sem usuário embutido, para um servidor
+não conseguir desviar o envio para outro lugar.
+
 ## 1Password
 
 A senha mestra é digitada no próprio prompt do `op` (que roda com um terminal emprestado do
@@ -66,6 +71,29 @@ nem o PIN passam por argumentos de processo. Mais detalhes em
 Senhas e passphrases circulam em um tipo `Secret`, que mantém uma cópia própria e sobrescreve a
 memória ao ser destruído. A exceção inevitável é o campo de senha do formulário de edição: um
 campo editável precisa do texto em claro enquanto está na tela.
+
+## Capturas de tela
+
+No Windows e no macOS, a janela do omapass e a de confirmação do [agente SSH](Agente-SSH) ficam
+fora de capturas e gravações de tela: no Windows 10 2004 ou mais novo elas somem da captura (nas
+versões anteriores aparecem como um retângulo preto), e no macOS a janela não é compartilhada com
+outros programas. No Linux, a janela aparece normalmente nas capturas.
+
+## Abrindo URLs
+
+**Abrir URL** (`Ctrl+Shift+L`, ou `o` nos detalhes) só abre endereços `http` e `https`. Uma entrada
+pode vir de um cofre compartilhado ou de um arquivo importado, e entregar `file://`, `smb://` ou o
+esquema de outro programa ao sistema abriria o que estivesse lá. Os outros esquemas são recusados
+com um aviso.
+
+## Atualizações
+
+O atualizador do AppImage, do Windows e do macOS só instala um pacote cujo hash confere com o
+`SHA256SUMS` da release, e só confia no `SHA256SUMS` se a assinatura Ed25519 dele (`SHA256SUMS.sig`)
+for válida para a chave pública embutida no omapass. Sem o arquivo de hashes, sem a assinatura, ou
+com uma delas errada, a atualização é cancelada. Assim, quem conseguisse trocar os arquivos de uma
+release teria que ter também a chave privada, que fica só nos secrets do repositório. Veja
+[Instalação](Instalação#atualizações).
 
 ## Clipboard
 

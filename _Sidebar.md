@@ -13,6 +13,7 @@
 
 **Recursos**
 - [Bancos](Bancos)
+- [Menu lateral](Menu-lateral)
 - [Desbloqueio por PIN](Desbloqueio-por-PIN)
 - [TOTP](TOTP)
 - [Agente SSH](Agente-SSH)

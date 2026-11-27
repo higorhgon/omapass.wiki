@@ -5,7 +5,7 @@ conta adicionada (ou removida) pelo terminal aparece (ou some) sozinha. Os requi
 
 ## Adicionando uma conta
 
-`Ctrl+A` → **1Password** → endereço (vem preenchido com `my.1password.com`, o padrão do
+`Ctrl+N` → **1Password** → endereço (vem preenchido com `my.1password.com`, o padrão do
 1Password), e-mail, Secret Key, senha mestra e, se quiser, um apelido. A opção só aparece com o
 `op` instalado.
 
@@ -37,6 +37,9 @@ Um item com várias etiquetas aparece pela primeira em ordem alfabética; mover 
 essa etiqueta, e as outras ficam como estavam. Renomear ou apagar um grupo de primeiro nível mexe
 no cofre (`op vault edit`/`op vault delete`); nos demais níveis, mexe nas etiquetas dos itens
 daquele cofre.
+
+No formulário, todo item precisa de um cofre, então o primeiro já vem escolhido no campo de grupo.
+O omapass não cria cofres: o **+** do [menu lateral](Menu-lateral) não serve no 1Password.
 
 ## Itens
 

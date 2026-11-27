@@ -151,8 +151,11 @@ No AppImage (Linux), no Windows e no macOS, o omapass procura versões novas nas
 logo depois de abrir. Quando encontra uma, mostra uma barra discreta no topo da janela com o botão
 **Atualizar agora**. Você também pode checar a qualquer hora em `Ctrl+O`, na seção **Atualizações**.
 
-Antes de instalar, o omapass baixa o arquivo `SHA256SUMS` da release e confere o hash do pacote. Se
-o hash não bater, ele apaga o arquivo baixado e cancela.
+Antes de instalar, o omapass baixa o arquivo `SHA256SUMS` da release e a assinatura dele
+(`SHA256SUMS.sig`), confere a assinatura com a chave embutida no omapass e só então confere o hash
+do pacote. Se a release não tiver os dois arquivos, ele avisa e manda baixar pela página de
+releases. Se a assinatura ou o hash não bater, ele apaga o arquivo baixado e cancela. Veja
+[Segurança](Segurança#atualizações).
 
 O que acontece em cada sistema ao clicar em **Atualizar agora**:
 
